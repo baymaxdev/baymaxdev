@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import datetime
 import json
 import os
 import re
@@ -31,6 +32,13 @@ THEMES = {
         "blue_text": "#58a6ff",
         "outline": "#7d8590",
         "pill_bg": "#11161d",
+        "snake_cells": ["#161b22", "#114d30", "#007538", "#26a641", "#39d353"],
+        "snake_cell_border": "#21262d",
+        "snake_head": "#ffffff",
+        "snake_head_stroke": "#00bf63",
+        "snake_eye": "#0d1117",
+        "snake_body": ["#e6edf3", "#b8f2d4", "#6ee7a8", "#00cf68", "#00a854", "#008040", "#005a2d"],
+        "snake_flash": "#ffffff",
     },
     "light": {
         "bg": "#ffffff",
@@ -50,6 +58,13 @@ THEMES = {
         "blue_text": "#0969da",
         "outline": "#8c959f",
         "pill_bg": "#f6f8fa",
+        "snake_cells": ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"],
+        "snake_cell_border": "#d8dee4",
+        "snake_head": "#1f2328",
+        "snake_head_stroke": "#0a8748",
+        "snake_eye": "#ffffff",
+        "snake_body": ["#2f3740", "#1c5439", "#0a8748", "#16a34a", "#34d37f", "#6ee7b7", "#a7f3d0"],
+        "snake_flash": "#1f2328",
     },
 }
 
@@ -169,13 +184,29 @@ def build_baymax_pixel_svg(theme_name: str, origin_x: int, origin_y: int, px: in
     )
 
 
-def fetch_live_stats() -> dict[str, int]:
-    """Fetch live GitHub stats, falling back to latest known values offline."""
+FALLBACK_START_DATE = "2025-12-14"
+FALLBACK_LEVELS = (
+    "0" * 225
+    + "13112124212341114111111212111121111111111111111111111111111111111111111111111111111111111111111111111111131222121121111211121222112421111234"
+)
+
+
+def _fallback_days() -> list[tuple[str, int]]:
+    start = datetime.date.fromisoformat(FALLBACK_START_DATE)
+    return [
+        ((start + datetime.timedelta(days=i)).isoformat(), int(ch))
+        for i, ch in enumerate(FALLBACK_LEVELS)
+    ]
+
+
+def fetch_live_stats() -> tuple[dict[str, int], list[tuple[str, int]]]:
+    """Fetch live GitHub stats & daily calendar, falling back cleanly offline."""
     stats = {
         "contributions": 543,
         "streak": 140,
         "public_repos": 8,
     }
+    calendar_days = _fallback_days()
 
     token = os.environ.get("GITHUB_TOKEN")
     headers = {"User-Agent": "baymaxdev-profile-generator"}
@@ -210,11 +241,12 @@ def fetch_live_stats() -> dict[str, int]:
         )
         if days:
             days.sort(key=lambda item: item[0])
+            calendar_days = [(d, int(lvl)) for d, lvl in days]
             streak = 0
-            idx = len(days) - 1
-            if idx >= 0 and int(days[idx][1]) == 0:
+            idx = len(calendar_days) - 1
+            if idx >= 0 and calendar_days[idx][1] == 0:
                 idx -= 1
-            while idx >= 0 and int(days[idx][1]) > 0:
+            while idx >= 0 and calendar_days[idx][1] > 0:
                 streak += 1
                 idx -= 1
             if streak > 0:
@@ -222,7 +254,7 @@ def fetch_live_stats() -> dict[str, int]:
     except Exception:
         pass
 
-    return stats
+    return stats, calendar_days
 
 
 def render_terminal_svg(theme_name: str, stats: dict[str, int]) -> str:
@@ -456,7 +488,7 @@ def render_link_pill(theme_name: str, label: str, border_color: str, icon_color:
     """Render an individual clickable theme-matched footer pill with brand logo."""
     t = THEMES[theme_name]
     vb, path_svg = ICON_PATHS[label]
-    w = max(106, int(len(label) * 7.8 + 50))
+    w = max(84, int(len(label) * 7.8 + 48))
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} 36" width="{w}" height="36" role="img" aria-label="{label}">
   <style>
     .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }}
@@ -581,14 +613,285 @@ def render_divider_svg(theme_name: str) -> str:
 '''
 
 
+def _build_snake_path(
+    grid: dict[tuple[int, int], int], num_cols: int
+) -> tuple[list[tuple[int, int]], dict[tuple[int, int], int]]:
+    """Build a smooth orthogonal 1-step-per-tick snake path eating every active cell."""
+    active_by_col: dict[int, list[int]] = {}
+    for (col, row), lvl in grid.items():
+        if lvl > 0:
+            active_by_col.setdefault(col, []).append(row)
+
+    if not active_by_col:
+        path = [(c, 3) for c in range(num_cols)]
+        return path, {}
+
+    cols_sorted = sorted(active_by_col)
+    first_col = cols_sorted[0]
+    start_col = max(0, first_col - 10)
+    cx, cy = start_col, 3
+    path: list[tuple[int, int]] = [(cx, cy)]
+    eaten_at: dict[tuple[int, int], int] = {}
+
+    def walk_to(tx: int, ty: int) -> None:
+        nonlocal cx, cy
+        while cx != tx or cy != ty:
+            if cx != tx:
+                cx += 1 if tx > cx else -1
+            else:
+                cy += 1 if ty > cy else -1
+            path.append((cx, cy))
+            if grid.get((cx, cy), 0) > 0 and (cx, cy) not in eaten_at:
+                eaten_at[(cx, cy)] = len(path) - 1
+
+    # Sweep column-by-column in alternating vertical directions (clean boustrophedon)
+    going_down = True
+    for col in cols_sorted:
+        rows = sorted(active_by_col[col], reverse=not going_down)
+        for row in rows:
+            if (col, row) not in eaten_at:
+                walk_to(col, row)
+        going_down = not going_down
+
+    # Clean exit glide a few cells past the right edge
+    end_x = min(num_cols + 4, cx + 6)
+    while cx < end_x:
+        cx += 1
+        path.append((cx, cy))
+
+    return path, eaten_at
+
+
+def render_snake_svg(
+    theme_name: str, stats: dict[str, int], calendar_days: list[tuple[str, int]]
+) -> str:
+    """Render a theme-native, HUD-framed animated Contribution Snake SVG."""
+    t = THEMES[theme_name]
+    cells_palette = t["snake_cells"]
+
+    # Map calendar dates onto (col, row) where row 0 = Sunday .. 6 = Saturday
+    first_dt = datetime.date.fromisoformat(calendar_days[0][0])
+    # Python weekday(): Mon=0..Sun=6 -> convert to Sun=0..Sat=6
+    first_sun_offset = (first_dt.weekday() + 1) % 7
+
+    grid: dict[tuple[int, int], int] = {}
+    month_cols: list[tuple[int, str]] = []
+    seen_months: set[tuple[int, int]] = set()
+    max_col = 0
+    for idx, (date_str, lvl) in enumerate(calendar_days):
+        dt = datetime.date.fromisoformat(date_str)
+        pos = first_sun_offset + idx
+        col = pos // 7
+        row = pos % 7
+        max_col = max(max_col, col)
+        grid[(col, row)] = lvl
+        ym = (dt.year, dt.month)
+        if ym not in seen_months and (dt.day <= 7 or idx == 0):
+            seen_months.add(ym)
+            month_cols.append((col, dt.strftime("%b")))
+
+    num_cols = max_col + 1
+    pitch = 15
+    cell_size = 12
+    grid_w = num_cols * pitch - (pitch - cell_size)
+    x0 = (840 - grid_w) / 2
+    y0 = 68
+
+    path, eaten_at = _build_snake_path(grid, num_cols)
+    total_steps = max(1, len(path) - 1)
+    duration_ms = max(14000, min(26000, total_steps * 115))
+    active_count = len(eaten_at)
+
+    # CSS keyframes for eaten active cells
+    cell_css_lines: list[str] = []
+    cell_rects: list[str] = []
+    for col in range(num_cols):
+        for row in range(7):
+            if (col, row) not in grid:
+                continue
+            lvl = grid[(col, row)]
+            cx = x0 + col * pitch
+            cy = y0 + row * pitch
+            if lvl > 0 and (col, row) in eaten_at:
+                step = eaten_at[(col, row)]
+                p = (step / total_steps) * 100.0
+                p_pre = max(0.0, p - 0.25)
+                p_flash = min(99.4, p + 0.10)
+                p_off = min(99.7, p + 0.65)
+                cls = f"e{col}_{row}"
+                cell_css_lines.append(
+                    f"@keyframes k{col}_{row}{{0%,{p_pre:.2f}%{{fill:var(--c{lvl})}}"
+                    f"{p_flash:.2f}%{{fill:var(--cf)}}"
+                    f"{p_off:.2f}%,98.8%{{fill:var(--c0)}}100%{{fill:var(--c{lvl})}}}}"
+                    f".{cls}{{fill:var(--c{lvl});animation:k{col}_{row} {duration_ms}ms linear infinite}}"
+                )
+                cell_rects.append(
+                    f'    <rect x="{cx:.1f}" y="{cy}" width="{cell_size}" height="{cell_size}" rx="2.5" class="cell {cls}"/>'
+                )
+            else:
+                cell_rects.append(
+                    f'    <rect x="{cx:.1f}" y="{cy}" width="{cell_size}" height="{cell_size}" rx="2.5" class="cell c0"/>'
+                )
+
+    # Build snake segments (1 head + 7 tapered body segments)
+    seg_count = 8
+    snake_css_lines: list[str] = []
+    snake_elements: list[str] = []
+    # Sample keyframes cleanly at every step (keeping SVG compact ~35KB)
+    for seg_idx in range(seg_count):
+        kf_parts: list[str] = []
+        last_pos = None
+        for step_idx in range(len(path)):
+            pos_idx = max(0, step_idx - seg_idx)
+            gx, gy = path[pos_idx]
+            pct = (step_idx / total_steps) * 100.0
+            tx = x0 + gx * pitch
+            ty = y0 + gy * pitch
+            # Fade out smoothly as segment glides past right grid edge
+            op = 0.0 if gx >= num_cols else 1.0
+            cur_state = (round(tx, 1), round(ty, 1), op)
+            if cur_state != last_pos or step_idx == len(path) - 1:
+                kf_parts.append(
+                    f"{pct:.2f}%{{transform:translate({tx:.1f}px,{ty:.1f}px);opacity:{op:g}}}"
+                )
+                last_pos = cur_state
+
+        snake_css_lines.append(
+            f"@keyframes s{seg_idx}{{{''.join(kf_parts)}}}"
+            f".s{seg_idx}{{animation:s{seg_idx} {duration_ms}ms linear infinite}}"
+        )
+
+    # Render tail-to-head so head sits cleanly on top (larger fluid segments so body connects cohesively)
+    seg_sizes = [14.4, 13.4, 12.6, 11.8, 10.8, 9.6, 8.4, 7.2]
+    for seg_idx in range(seg_count - 1, -1, -1):
+        sz = seg_sizes[seg_idx]
+        off = (cell_size - sz) / 2.0
+        if seg_idx == 0:
+            # High-contrast Baymax-themed head with emerald rim & crisp ●─● eyes
+            snake_elements.append(
+                f'    <g class="s0" filter="url(#snakeGlow)">\n'
+                f'      <rect x="{off:.2f}" y="{off:.2f}" width="{sz:.1f}" height="{sz:.1f}" rx="4.8" fill="{t["snake_head"]}" stroke="{t["snake_head_stroke"]}" stroke-width="1.2"/>\n'
+                f'      <circle cx="3.6" cy="6.0" r="1.5" fill="{t["snake_eye"]}"/>\n'
+                f'      <circle cx="8.4" cy="6.0" r="1.5" fill="{t["snake_eye"]}"/>\n'
+                f'      <line x1="4.7" y1="6.0" x2="7.3" y2="6.0" stroke="{t["snake_eye"]}" stroke-width="0.95" stroke-linecap="round"/>\n'
+                f'    </g>'
+            )
+        else:
+            body_col = t["snake_body"][seg_idx - 1]
+            rx = max(2.4, sz * 0.36)
+            snake_elements.append(
+                f'    <g class="s{seg_idx}">'
+                f'<rect x="{off:.2f}" y="{off:.2f}" width="{sz:.1f}" height="{sz:.1f}" rx="{rx:.1f}" fill="{body_col}"/>'
+                f"</g>"
+            )
+
+    # Month labels: show all 12 clean months without awkward Jan gap
+    month_svg = []
+    filtered_months = [
+        (col, label)
+        for col, label in month_cols
+        if not (col == 0 and len(month_cols) > 1 and month_cols[1][0] <= 3)
+    ]
+    last_m_col = -5
+    for col, label in filtered_months:
+        if col - last_m_col >= 3 and col <= num_cols - 2:
+            mx = x0 + col * pitch
+            month_svg.append(f'  <text x="{mx:.1f}" y="58" class="mono mth">{label}</text>')
+            last_m_col = col
+
+    # Bottom legend swatches & balanced progress bar width
+    legend_x = 840 - 24 - 38 - 5 * 14
+    prog_w = legend_x - 34 - 24 - 96
+    legend_rects = "\n".join(
+        f'  <rect x="{legend_x + i * 14}" y="186" width="10" height="10" rx="2" fill="{c}" stroke="{t["snake_cell_border"]}" stroke-width="0.8"/>'
+        for i, c in enumerate(cells_palette)
+    )
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 214" width="840" height="214" role="img" aria-label="baymaxdev animated contribution snake">
+  <defs>
+    <pattern id="snkGrid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.85" fill="{t["grid_dot"]}" opacity="0.5"/>
+    </pattern>
+    <filter id="snakeGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="0" stdDeviation="2.2" flood-color="{t["accent"]}" flood-opacity="0.65"/>
+    </filter>
+    <clipPath id="gridClip">
+      <rect x="{x0 - 4:.1f}" y="{y0 - 4}" width="{grid_w + 8:.1f}" height="110" rx="4"/>
+    </clipPath>
+  </defs>
+  <style>
+    :root {{
+      --c0: {cells_palette[0]};
+      --c1: {cells_palette[1]};
+      --c2: {cells_palette[2]};
+      --c3: {cells_palette[3]};
+      --c4: {cells_palette[4]};
+      --cf: {t["snake_flash"]};
+    }}
+    .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }}
+    .title {{ font-size: 11.5px; fill: {t["muted"]}; font-weight: 600; }}
+    .online {{ font-size: 10.5px; fill: {t["key"]}; font-weight: 700; letter-spacing: 0.7px; }}
+    .mth {{ font-size: 10px; fill: {t["muted"]}; font-weight: 500; }}
+    .leg {{ font-size: 10px; fill: {t["muted"]}; letter-spacing: 0.5px; }}
+    .cell {{ stroke: {t["snake_cell_border"]}; stroke-width: 0.85; shape-rendering: geometricPrecision; }}
+    .c0 {{ fill: var(--c0); }}
+    @keyframes pulse {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
+    @keyframes prog {{ 0% {{ transform: scaleX(0); }} 96% {{ transform: scaleX(1); }} 100% {{ transform: scaleX(0); }} }}
+    .pulse {{ animation: pulse 2.2s ease-in-out infinite; }}
+    .progBar {{ transform-origin: 96px 191px; animation: prog {duration_ms}ms linear infinite; }}
+    {"".join(cell_css_lines)}
+    {"".join(snake_css_lines)}
+  </style>
+
+  <!-- Outer Terminal Card -->
+  <rect x="1" y="1" width="838" height="212" rx="12" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1.5"/>
+  <rect x="2" y="37" width="836" height="175" rx="11" fill="url(#snkGrid)"/>
+
+  <!-- Titlebar -->
+  <path d="M13 1.75 H827 A11.25 11.25 0 0 1 838.25 13 V36 H1.75 V13 A11.25 11.25 0 0 1 13 1.75 Z" fill="{t["titlebar"]}"/>
+  <line x1="1" y1="36" x2="839" y2="36" stroke="{t["border"]}" stroke-width="1"/>
+  <rect x="18" y="14" width="8" height="8" rx="1.5" transform="rotate(45 22 18)" fill="{t["accent"]}"/>
+  <text x="36" y="22" class="mono title">baymax@grid: ~ — contribution-snake</text>
+
+  <!-- Right Live Telemetry Pill -->
+  <circle cx="702" cy="18" r="3.8" fill="{t["accent"]}" class="pulse"/>
+  <text x="816" y="22" text-anchor="end" class="mono online">{active_count} ACTIVE DAYS</text>
+
+  <!-- Month Axis -->
+{chr(10).join(month_svg)}
+
+  <!-- Contribution Grid + Animated Snake -->
+  <g>
+{chr(10).join(cell_rects)}
+  </g>
+  <g clip-path="url(#gridClip)">
+{chr(10).join(snake_elements)}
+  </g>
+
+  <!-- Bottom HUD Footer -->
+  <line x1="24" y1="178" x2="816" y2="178" stroke="{t["border"]}" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="24" y="195" class="mono leg">PROGRESS</text>
+  <rect x="96" y="188.5" width="{prog_w}" height="5" rx="2.5" fill="{t["panel"]}" stroke="{t["border"]}" stroke-width="0.8"/>
+  <rect x="96" y="188.5" width="{prog_w}" height="5" rx="2.5" fill="{t["accent"]}" class="progBar"/>
+
+  <text x="{legend_x - 34}" y="195" class="mono leg">LESS</text>
+{legend_rects}
+  <text x="{legend_x + 5 * 14 + 6}" y="195" class="mono leg">MORE</text>
+</svg>
+'''
+
+
 def main() -> None:
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
-    stats = fetch_live_stats()
-    print(f"Generating cards with stats: {stats}")
+    stats, calendar_days = fetch_live_stats()
+    print(f"Generating cards with stats: {stats} ({len(calendar_days)} days)")
 
     for theme_name in ("dark", "light"):
         (ASSETS_DIR / f"terminal-{theme_name}.svg").write_text(
             render_terminal_svg(theme_name, stats), encoding="utf-8"
+        )
+        (ASSETS_DIR / f"snake-{theme_name}.svg").write_text(
+            render_snake_svg(theme_name, stats, calendar_days), encoding="utf-8"
         )
         (ASSETS_DIR / f"stack-{theme_name}.svg").write_text(
             render_stack_strip(theme_name), encoding="utf-8"
@@ -621,10 +924,6 @@ def main() -> None:
         )
         (ASSETS_DIR / f"section-work-{theme_name}.svg").write_text(
             render_section_bar(theme_name, "SELECTED WORK", "02 PROJECTS"),
-            encoding="utf-8",
-        )
-        (ASSETS_DIR / f"section-activity-{theme_name}.svg").write_text(
-            render_section_bar(theme_name, "CONTRIBUTION GRAPH", "LIVE SNAKE"),
             encoding="utf-8",
         )
         (ASSETS_DIR / f"divider-{theme_name}.svg").write_text(

@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 106 36" width="106" height="36" role="img" aria-label="Email">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 87 36" width="87" height="36" role="img" aria-label="Email">
   <style>
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
     .lbl { font-size: 12px; font-weight: 600; fill: #e6edf3; letter-spacing: 0.3px; }
   </style>
-  <rect x="1" y="2" width="104" height="32" rx="16" fill="#11161d" stroke="#EA4335" stroke-width="1.35" stroke-opacity="0.88"/>
+  <rect x="1" y="2" width="85" height="32" rx="16" fill="#11161d" stroke="#EA4335" stroke-width="1.35" stroke-opacity="0.88"/>
   <svg x="14" y="10.5" width="15" height="15" viewBox="0 0 24 24" fill="#EA4335"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
   <text x="35" y="22" class="mono lbl">Email</text>
 </svg>

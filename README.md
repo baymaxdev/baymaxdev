@@ -61,15 +61,9 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/section-activity-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/section-activity-light.svg">
-  <img src="./assets/section-activity-light.svg" alt="Contribution Graph" width="840">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/baymaxdev/baymaxdev/output/github-contribution-grid-snake-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/baymaxdev/baymaxdev/output/github-contribution-grid-snake.svg">
-  <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/baymaxdev/baymaxdev/output/github-contribution-grid-snake.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/snake-light.svg">
+  <img alt="baymaxdev animated contribution snake" src="./assets/snake-light.svg" width="840">
 </picture>
 
 <br><br>
