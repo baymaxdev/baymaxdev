@@ -27,21 +27,7 @@
 </p>
 
 <p align="center">
-  <a href="https://baymaxdev.github.io/Static-Wesbites/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-static-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/card-static-light.svg">
-      <img src="./assets/card-static-light.svg" alt="Static Websites" width="48.5%">
-    </picture>
-  </a>
-  &nbsp;
-  <a href="https://github.com/baymaxdev/Learning-Python">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-python-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/card-python-light.svg">
-      <img src="./assets/card-python-light.svg" alt="Learning Python" width="48.5%">
-    </picture>
-  </a>
+  <a href="https://baymaxdev.github.io/Static-Wesbites/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-static-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/card-static-light.svg"><img src="./assets/card-static-light.svg" alt="Static Websites" width="48.5%"></picture></a>&nbsp;&nbsp;<a href="https://github.com/baymaxdev/Learning-Python"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-python-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/card-python-light.svg"><img src="./assets/card-python-light.svg" alt="Learning Python" width="48.5%"></picture></a>
 </p>
 
 <br>
@@ -71,37 +57,7 @@
 <br>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/baymaxdev/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/pill-linkedin-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/pill-linkedin-light.svg">
-      <img src="./assets/pill-linkedin-light.svg" alt="LinkedIn" height="34">
-    </picture>
-  </a>
-  &nbsp;
-  <a href="https://github.com/baymaxdev?tab=repositories">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/pill-repos-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/pill-repos-light.svg">
-      <img src="./assets/pill-repos-light.svg" alt="Repositories" height="34">
-    </picture>
-  </a>
-  &nbsp;
-  <a href="https://leetcode.com/u/baymax-dev/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/pill-leetcode-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/pill-leetcode-light.svg">
-      <img src="./assets/pill-leetcode-light.svg" alt="LeetCode" height="34">
-    </picture>
-  </a>
-  &nbsp;
-  <a href="mailto:work.malikammar@gmail.com">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/pill-email-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="./assets/pill-email-light.svg">
-      <img src="./assets/pill-email-light.svg" alt="Email" height="34">
-    </picture>
-  </a>
+  <a href="https://www.linkedin.com/in/baymaxdev/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/pill-linkedin-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/pill-linkedin-light.svg"><img src="./assets/pill-linkedin-light.svg" alt="LinkedIn" height="34"></picture></a>&nbsp;&nbsp;<a href="https://github.com/baymaxdev?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/pill-repos-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/pill-repos-light.svg"><img src="./assets/pill-repos-light.svg" alt="Repositories" height="34"></picture></a>&nbsp;&nbsp;<a href="https://leetcode.com/u/baymax-dev/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/pill-leetcode-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/pill-leetcode-light.svg"><img src="./assets/pill-leetcode-light.svg" alt="LeetCode" height="34"></picture></a>&nbsp;&nbsp;<a href="mailto:work.malikammar@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/pill-email-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/pill-email-light.svg"><img src="./assets/pill-email-light.svg" alt="Email" height="34"></picture></a>
 </p>
 
 <br>
