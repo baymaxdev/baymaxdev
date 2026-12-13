@@ -3,14 +3,11 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/header-light.svg">
-  <img src="./assets/header-light.svg" alt="baymaxdev" width="340">
+  <img src="./assets/header-light.svg" alt="baymaxdev" width="320">
 </picture>
 
-<h1><samp>Muhammad&nbsp;Ammar&nbsp;Awan</samp></h1>
-
 <p><samp>
-BSCS Freshman @ FAST NUCES &nbsp;·&nbsp; Islamabad, PK &nbsp;<code>UTC+5</code><br>
-<b>v0.2.0</b> &nbsp;-&nbsp; building daily, shipping in public
+<b>Muhammad Ammar Awan</b> &nbsp;·&nbsp; BSCS Freshman @ FAST NUCES &nbsp;·&nbsp; Islamabad, PK <code>UTC+5</code>
 </samp></p>
 
 <p>
@@ -23,32 +20,70 @@ BSCS Freshman @ FAST NUCES &nbsp;·&nbsp; Islamabad, PK &nbsp;<code>UTC+5</code>
 <img src="https://img.shields.io/badge/VS_Code-007ACC?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZwogIGZpbGw9IiNmZmZmZmYiCiAgdmlld0JveD0iMCAwIDI0IDI0IgogIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKICB4bWw6c3BhY2U9InByZXNlcnZlIgogIHN0cm9rZT0iI2ZmZmZmZiIKPgogIDxnIGlkPSJTVkdSZXBvX2JnQ2FycmllciIgc3Ryb2tlLXdpZHRoPSIwIj48L2c+CiAgPGcKICAgIGlkPSJTVkdSZXBvX3RyYWNlckNhcnJpZXIiCiAgICBzdHJva2UtbGluZWNhcD0icm91bmQiCiAgICBzdHJva2UtbGluZWpvaW49InJvdW5kIgogID48L2c+CiAgPGcgaWQ9IlNWR1JlcG9faWNvbkNhcnJpZXIiPgogICAgPHBhdGgKICAgICAgZmlsbC1ydWxlPSJldmVub2RkIgogICAgICBjbGlwLXJ1bGU9ImV2ZW5vZGQiCiAgICAgIGQ9Im0yMS4yOTIgNC4xMDMtNC4xMTgtMS45OGExLjIzMiAxLjIzMiAwIDAgMC0uNDg5LS4xMjFMMTYuNjQzIDJoLS4wMzZhMS4yNDggMS4yNDggMCAwIDAtLjg2Mi4zNjRMNy44NjkgOS41NSA0LjQzNyA2Ljk0N2EuODMuODMgMCAwIDAtMS4wNjQuMDQ3TDIuMjcyIDcuOTk1QS44My44MyAwIDAgMCAyIDguNjA3di4wMDRjMCAuMjI1LjA5LjQ1MS4yNzIuNjE2bDIuOTc2IDIuNzE1LTIuOTc2IDIuNzE1YS44MzQuODM0IDAgMCAwIC4wMDEgMS4yMzJsMS4xMDEgMS4wMDFhLjgyOC44MjggMCAwIDAgMS4wNjUuMDQ3bDMuNDMyLTIuNjAzIDcuODc2IDcuMTg2YTEuMjQgMS4yNCAwIDAgMCAuNzY0LjM1OGwuMDEyLjAwMWMuMDE4LjAwMi4wMzcuMDAyLjA1NS4wMDMuMDI1LjAwMS4wNS4wMDIuMDc1LjAwMWwuMDI3LS4wMDFjLjE2OS0uMDA2LjMzNy0uMDQ1LjQ5Ni0uMTIybDQuMTE4LTEuOThjLjQzMS0uMjA3LjcwNi0uNjQ1LjcwNi0xLjEyNVY1LjIyOWMwLS40ODEtLjI3NS0uOTE4LS43MDgtMS4xMjZ6bS00LjI5OCAxMi4zNjktNS45NzItNC41MzEgNS45NzItNC41MzF2OS4wNjJ6IgogICAgPjwvcGF0aD4KICA8L2c+Cjwvc3ZnPgo=&logoColor=white" alt="VS Code">
 </p>
 
-</div>
+<br>
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/terminal-light.svg">
+  <img src="./assets/terminal-light.svg" alt="baymaxdev system telemetry" width="840">
+</picture>
+
+<br><br>
+
+### <samp>selected work</samp>
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://baymaxdev.github.io/Static-Wesbites/">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/card-static-dark.svg">
+          <source media="(prefers-color-scheme: light)" srcset="./assets/card-static-light.svg">
+          <img src="./assets/card-static-light.svg" alt="Static Websites" width="410">
+        </picture>
+      </a>
+    </td>
+    <td width="50%" align="center">
+      <a href="https://github.com/baymaxdev/Learning-Python">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="./assets/card-python-dark.svg">
+          <source media="(prefers-color-scheme: light)" srcset="./assets/card-python-light.svg">
+          <img src="./assets/card-python-light.svg" alt="Learning Python" width="410">
+        </picture>
+      </a>
+    </td>
+  </tr>
+</table>
+
+</div>
 
 <br>
 
+<details>
+<summary><samp><b>$ cat ~/.notes</b> &nbsp;—&nbsp; philosophy, focus & what's next</samp></summary>
+<br>
+
 - `status` &nbsp;- First-year Computer Science student, learning to build software properly rather than quickly.
-- `focus` &nbsp;- C++ (systems & 2D graphics with SDL3), Python, and front-end fundamentals — alongside DSA.
+- `focus` &nbsp;- C++ (systems & 2D graphics), Python, and front-end fundamentals — alongside DSA.
 - `here` &nbsp;- A public workspace, not a polished portfolio. Everything is in progress on purpose.
 - `next` &nbsp;- Shipping deeper C++ projects and interactive web builds beyond coursework.
 - `open` &nbsp;- To collaboration, code reviews, and being told what I'm doing wrong.
 
-<br>
-
-### <samp>selected work</samp>
-
-| Project | Description | Stack | Link |
-| :--- | :--- | :--- | :--- |
-| **[Static Websites](https://github.com/baymaxdev/Static-Wesbites)** | Archive of browser-based static web projects (including KIROKU), deployed via GitHub Pages. | HTML, CSS, JS | [Live](https://baymaxdev.github.io/Static-Wesbites/) |
-| **[Learning Python](https://github.com/baymaxdev/Learning-Python)** | Structured Python practice covering core syntax, problem-solving, and fundamentals. | Python | [Repo](https://github.com/baymaxdev/Learning-Python) |
+</details>
 
 <br>
-
----
 
 <div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/baymaxdev/baymaxdev/output/github-contribution-grid-snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/baymaxdev/baymaxdev/output/github-contribution-grid-snake.svg">
+  <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/baymaxdev/baymaxdev/output/github-contribution-grid-snake.svg">
+</picture>
+
+<br><br>
+
+---
 
 <br>
 

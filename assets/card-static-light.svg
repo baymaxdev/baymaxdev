@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 148" width="410" height="148" role="img" aria-label="Static Websites">
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+    .h1 { font-size: 16px; font-weight: 700; fill: #1f2328; }
+    .desc { font-size: 12.5px; fill: #656d76; }
+    .pill { font-size: 10.5px; font-weight: 700; fill: #0a8748; letter-spacing: 0.6px; }
+    .meta { font-size: 11.5px; fill: #656d76; }
+  </style>
+  <rect x="1" y="1" width="408" height="146" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+  <text x="24" y="38" class="mono h1">Static Websites</text>
+  <rect x="282" y="20" width="104" height="24" rx="12" fill="#dafbe1" stroke="#82e596" stroke-width="1"/>
+  <text x="334.0" y="35.5" text-anchor="middle" class="mono pill">LIVE · PAGES</text>
+  <text x="24" y="68" class="sans desc">Browser-based static web archive (incl. KIROKU),</text>
+  <text x="24" y="88" class="sans desc">zero backend, deployed via GitHub Pages.</text>
+  <line x1="24" y1="102" x2="386" y2="102" stroke="#d0d7de" stroke-width="1"/>
+  <circle cx="29" cy="118" r="4.5" fill="#E34F26"/>
+  <text x="39" y="122" class="mono meta">HTML</text>
+  <circle cx="95" cy="118" r="4.5" fill="#264DE4"/>
+  <text x="105" y="122" class="mono meta">CSS</text>
+  <circle cx="154" cy="118" r="4.5" fill="#C2A227"/>
+  <text x="164" y="122" class="mono meta">JS</text>
+</svg>
