@@ -1,28 +1,32 @@
-<div align="center">
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/terminal-light.svg">
-  <img src="./assets/terminal-light.svg" alt="baymaxdev system telemetry" width="840">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/terminal-light.svg">
+    <img src="./assets/terminal-light.svg" alt="baymaxdev system telemetry" width="840">
+  </picture>
+</p>
 
 <br>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg">
-  <img src="./assets/stack-light.svg" alt="Tech stack: C++, Python, JavaScript, HTML5, Git, Ubuntu, VS Code" width="840">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg">
+    <img src="./assets/stack-light.svg" alt="Tech stack: C++, Python, JavaScript, HTML5, Git, Ubuntu, VS Code" width="840">
+  </picture>
+</p>
 
-<br><br>
+<br>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/section-work-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/section-work-light.svg">
-  <img src="./assets/section-work-light.svg" alt="Selected Work" width="840">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/section-work-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/section-work-light.svg">
+    <img src="./assets/section-work-light.svg" alt="Selected Work" width="840">
+  </picture>
+</p>
 
-<p>
+<p align="center">
   <a href="https://baymaxdev.github.io/Static-Wesbites/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/card-static-dark.svg">
@@ -40,8 +44,6 @@
   </a>
 </p>
 
-</div>
-
 <br>
 
 <details>
@@ -58,25 +60,17 @@
 
 <br>
 
-<div align="center">
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/snake-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/snake-light.svg">
+    <img alt="baymaxdev animated contribution snake" src="./assets/snake-light.svg" width="840">
+  </picture>
+</p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/snake-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/snake-light.svg">
-  <img alt="baymaxdev animated contribution snake" src="./assets/snake-light.svg" width="840">
-</picture>
+<br>
 
-<br><br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg">
-  <img src="./assets/divider-light.svg" alt="" width="840">
-</picture>
-
-<br><br>
-
-<p>
+<p align="center">
   <a href="https://www.linkedin.com/in/baymaxdev/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/pill-linkedin-dark.svg">
@@ -110,8 +104,8 @@
   </a>
 </p>
 
-<br><br>
+<br>
 
-<samp><sub>Fork anything. Just tell me what you built with it.</sub></samp>
-
-</div>
+<p align="center">
+  <samp><sub>Fork anything. Just tell me what you built with it.</sub></samp>
+</p>
