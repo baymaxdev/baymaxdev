@@ -61,6 +61,12 @@
 <div align="center">
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/section-activity-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/section-activity-light.svg">
+  <img src="./assets/section-activity-light.svg" alt="Contribution Graph" width="840">
+</picture>
+
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/baymaxdev/baymaxdev/output/github-contribution-grid-snake-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/baymaxdev/baymaxdev/output/github-contribution-grid-snake.svg">
   <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/baymaxdev/baymaxdev/output/github-contribution-grid-snake.svg">
@@ -76,14 +82,39 @@
 
 <br><br>
 
-<a href="https://www.linkedin.com/in/baymaxdev/">
-<img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHg9IjBweCIgeT0iMHB4IiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCwwLDI1NiwyNTYiPgo8ZyBmaWxsPSIjZmZmZmZmIiBmaWxsLXJ1bGU9Im5vbnplcm8iIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBzdHJva2UtZGFzaGFycmF5PSIiIHN0cm9rZS1kYXNob2Zmc2V0PSIwIiBmb250LWZhbWlseT0ibm9uZSIgZm9udC13ZWlnaHQ9Im5vbmUiIGZvbnQtc2l6ZT0ibm9uZSIgdGV4dC1hbmNob3I9Im5vbmUiIHN0eWxlPSJtaXgtYmxlbmQtbW9kZTogbm9ybWFsIj48ZyB0cmFuc2Zvcm09InNjYWxlKDUuMTIsNS4xMikiPjxwYXRoIGQ9Ik00MSw0aC0zMmMtMi43NiwwIC01LDIuMjQgLTUsNXYzMmMwLDIuNzYgMi4yNCw1IDUsNWgzMmMyLjc2LDAgNSwtMi4yNCA1LC01di0zMmMwLC0yLjc2IC0yLjI0LC01IC01LC01ek0xNywyMHYxOWgtNnYtMTl6TTExLDE0LjQ3YzAsLTEuNCAxLjIsLTIuNDcgMywtMi40N2MxLjgsMCAyLjkzLDEuMDcgMywyLjQ3YzAsMS40IC0xLjEyLDIuNTMgLTMsMi41M2MtMS44LDAgLTMsLTEuMTMgLTMsLTIuNTN6TTM5LDM5aC02YzAsMCAwLC05LjI2IDAsLTEwYzAsLTIgLTEsLTQgLTMuNSwtNC4wNGgtMC4wOGMtMi40MiwwIC0zLjQyLDIuMDYgLTMuNDIsNC4wNGMwLDAuOTEgMCwxMCAwLDEwaC02di0xOWg2djIuNTZjMCwwIDEuOTMsLTIuNTYgNS44MSwtMi41NmMzLjk3LDAgNy4xOSwyLjczIDcuMTksOC4yNnoiPjwvcGF0aD48L2c+PC9nPgo8L3N2Zz4=&logoColor=white" alt="LinkedIn"></a>
-<a href="https://github.com/baymaxdev?tab=repositories">
-<img src="https://img.shields.io/badge/Repositories-181717?style=for-the-badge&logo=github&logoColor=white" alt="Repositories"></a>
-<a href="https://leetcode.com/u/baymax-dev/">
-<img src="https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=white" alt="LeetCode"></a>
-<a href="mailto:work.malikammar@gmail.com">
-<img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
+<p>
+  <a href="https://www.linkedin.com/in/baymaxdev/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/pill-linkedin-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/pill-linkedin-light.svg">
+      <img src="./assets/pill-linkedin-light.svg" alt="LinkedIn" height="34">
+    </picture>
+  </a>
+  &nbsp;
+  <a href="https://github.com/baymaxdev?tab=repositories">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/pill-repos-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/pill-repos-light.svg">
+      <img src="./assets/pill-repos-light.svg" alt="Repositories" height="34">
+    </picture>
+  </a>
+  &nbsp;
+  <a href="https://leetcode.com/u/baymax-dev/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/pill-leetcode-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/pill-leetcode-light.svg">
+      <img src="./assets/pill-leetcode-light.svg" alt="LeetCode" height="34">
+    </picture>
+  </a>
+  &nbsp;
+  <a href="mailto:work.malikammar@gmail.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/pill-email-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/pill-email-light.svg">
+      <img src="./assets/pill-email-light.svg" alt="Email" height="34">
+    </picture>
+  </a>
+</p>
 
 <br><br>
 
