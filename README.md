@@ -16,7 +16,7 @@ BSCS Freshman @ FAST NUCES &nbsp;·&nbsp; Islamabad, PK &nbsp;<code>UTC+5</code>
 <p>
 <img src="https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" alt="C++">
 <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
-<img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
+<img src="https://img.shields.io/badge/JavaScript-C2A227?style=for-the-badge&logo=javascript&logoColor=white" alt="JavaScript">
 <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
 <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git">
 <img src="https://img.shields.io/badge/Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Ubuntu">
@@ -42,9 +42,7 @@ BSCS Freshman @ FAST NUCES &nbsp;·&nbsp; Islamabad, PK &nbsp;<code>UTC+5</code>
 | Project | Description | Stack | Link |
 | :--- | :--- | :--- | :--- |
 | **[Static Websites](https://github.com/baymaxdev/Static-Wesbites)** | Archive of browser-based static web projects (including KIROKU), deployed via GitHub Pages. | HTML, CSS, JS | [Live](https://baymaxdev.github.io/Static-Wesbites/) |
-| **[Learning SDL3 (C++)](https://github.com/baymaxdev/Learning-SDL3-CPP)** | Hands-on experiments with 2D graphics, rendering loops, and input handling in SDL3. | C++, SDL3 | [Repo](https://github.com/baymaxdev/Learning-SDL3-CPP) |
-| **[Microblog](https://github.com/baymaxdev/Miroblog-Python-Flask)** | Project-based web backend built with Flask. | Python, Flask | [Repo](https://github.com/baymaxdev/Miroblog-Python-Flask) |
-| **[Anime Catalog](https://github.com/baymaxdev/Anime-Catalog-IICT)** | Multi-page anime/manga catalog built as an IICT final project. | HTML, CSS, JS | [Live](https://baymaxdev.github.io/Anime-Catalog-IICT/) |
+| **[Learning Python](https://github.com/baymaxdev/Learning-Python)** | Structured Python practice covering core syntax, problem-solving, and fundamentals. | Python | [Repo](https://github.com/baymaxdev/Learning-Python) |
 
 <br>
 
