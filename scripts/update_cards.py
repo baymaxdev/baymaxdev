@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate light and dark Baymax terminal telemetry, Bento cards, and section bars."""
+"""Generate light and dark Baymax terminal telemetry, stack pills, Bento cards, and section bars."""
 
 from __future__ import annotations
 
@@ -30,6 +30,7 @@ THEMES = {
         "blue_border": "#1f4068",
         "blue_text": "#58a6ff",
         "outline": "#7d8590",
+        "pill_bg": "#11161d",
     },
     "light": {
         "bg": "#ffffff",
@@ -48,10 +49,12 @@ THEMES = {
         "blue_border": "#80ccff",
         "blue_text": "#0969da",
         "outline": "#8c959f",
+        "pill_bg": "#f6f8fa",
     },
 }
 
-# 32x32 pixel-art Baymax wearing Monkey D. Luffy's iconic Straw Hat (hat only)
+# 40x40 pixel-art Baymax wearing Monkey D. Luffy's iconic Straw Hat (hat only)
+# Fuller, rounder 20x14 head (1.42:1 ratio) with arched straw-hat brim sitting naturally on top.
 # Legend:
 #   . = transparent
 #   O = hat dark outline (#5c3d10)
@@ -64,46 +67,54 @@ THEMES = {
 #   L = Baymax soft porcelain (#eaf0f6)
 #   G = Baymax cool shadow (#c3cedb)
 #   M = Baymax contour outline (theme outline)
-#   B = Baymax eyes & line (#14181f)  [animated blink group]
+#   B = Baymax eyes & connecting line (#14181f)  [animated blink group]
 #   P = Baymax chest port (#97a5b5)
 BAYMAX_PIXELS = [
-    "................................",  # 00
-    "................................",  # 01
-    "............OOOOOOOO............",  # 02
-    "..........OOHHHSSSSSOO..........",  # 03
-    ".........OHHSSSHSSSDSSO.........",  # 04
-    "........OHSSSDSSSHSSSDSO........",  # 05
-    "........OSSHSSSDSSSSDSDO........",  # 06
-    "........OrrrrrrrrrrrrrrO........",  # 07
-    "........ORRRRRRRRRRRRRRO........",  # 08
-    "....OOOOOrrrrrrrrrrrrrrOOOOO....",  # 09
-    "..OOHHHSSSSSSSDSSSDSSSSSSSDDOO..",  # 10
-    ".OODDDDDDDDDDDDDDDDDDDDDDDDDDOO.",  # 11
-    "..OOOOOOMMMMMMMMMMMMMMMMOOOOOO..",  # 12
-    ".......MWWWWWWWLLLLLLLLGM.......",  # 13
-    "......MWWWWWWWLLLLLLLLLLGM......",  # 14
-    "......MWWWWBBLLLLLLBBLLLGM......",  # 15
-    "......MWWWWBBBBBBBBBBLLLGM......",  # 16
-    "......MWWWWBBLLLLLLBBLLLGM......",  # 17
-    "......MWWWWLLLLLLLLLLLLGGM......",  # 18
-    ".......MWWWLLLLLLLLLLLGGM.......",  # 19
-    "........MLLLLLLLLLLLLGGM........",  # 20
-    ".........MMGGGGGGGGGGMM.........",  # 21
-    ".......MMWWLLLLLLLLLLGGMM.......",  # 22
-    ".....MMWWWWLLLLLLLLLLLLGGMM.....",  # 23
-    "....MWWWWWWLLLLLLLLLLLLLLGGM....",  # 24
-    "...MWWWWWWWLLLLLLLLLLLLLLLGGM...",  # 25
-    "...MWWWWWWWLLLLLLLLPPPLLLLGGM...",  # 26
-    "..MWWWWWWWWLLLLLLLPGLPLLLLLGGM..",  # 27
-    "..MWWWWWWWWLLLLLLLLPPPLLLLLGGM..",  # 28
-    "..MWWWWWWWWLLLLLLLLLLLLLLLLGGM..",  # 29
-    "..MWWWWWWWWLLLLLLLLLLLLLLLLGGM..",  # 30
-    "..MWWWWWWWWLLLLLLLLLLLLLLLLGGM..",  # 31
+    "........................................",  # 00
+    "........................................",  # 01
+    "................OOOOOOOO................",  # 02
+    ".............OOOHHHSSSSSOOO.............",  # 03
+    "............OHHHSSSHSSSDSSSO............",  # 04
+    "...........OHHSSSDSSSHSSSDSSO...........",  # 05
+    "...........OSSHSSSDSSSSDSDSDO...........",  # 06
+    "...........OrrrrrrrrrrrrrrrrO...........",  # 07
+    "...........ORRRRRRRRRRRRRRRRO...........",  # 08
+    "......OOOOOOrrrrrrrrrrrrrrrrOOOOOO......",  # 09
+    "....OOHHHSSSSSSSDSSSDSSSSSSSDDSSSSOO....",  # 10
+    "...OODDDDDDDDDDDSSSSSSSSDDDDDDDDDDDOO...",  # 11
+    "....OOOOOOODDDDDMMMMMMMMDDDDDOOOOOOO....",  # 12
+    "..........OOMMMMWWWWWWLLMMMMOO..........",  # 13
+    "..........MMWWWWWWWWLLLLLLGGMM..........",  # 14
+    ".........MWWWWWWWWWLLLLLLLLGGGM.........",  # 15
+    "........MWWWWWWWWWLLLLLLLLLLGGGM........",  # 16
+    "........MWWWWWWWWLLLLLLLLLLLLGGM........",  # 17
+    "........MWWWWWBBLLLLLLLLBBLLLGGM........",  # 18
+    "........MWWWWWBBBBBBBBBBBBLLLGGM........",  # 19
+    "........MWWWWWBBLLLLLLLLBBLLLGGM........",  # 20
+    "........MWWWWWWWLLLLLLLLLLLLGGGM........",  # 21
+    ".........MWWWWWLLLLLLLLLLLLGGGM.........",  # 22
+    ".........MWWWWLLLLLLLLLLLLGGGGM.........",  # 23
+    "..........MMWLLLLLLLLLLLLGGGMM..........",  # 24
+    "...........MMLLLLLLLLLLLGGGMM...........",  # 25
+    "............MMGGGGGGGGGGGGMM............",  # 26
+    "..........MMWWLLLLLLLLLLLLGGMM..........",  # 27
+    "........MMWWWWLLLLLLLLLLLLLLGGMM........",  # 28
+    "......MMWWWWWWLLLLLLLLLLLLLLLLGGMM......",  # 29
+    ".....MWWWWWWWWLLLLLLLLLLLLLLLLLLGGM.....",  # 30
+    "....MWWWWWWWWWLLLLLLLLLLLLLLLLLLLGGM....",  # 31
+    "....MWWWWWWWWWLLLLLLLLLLPPPLLLLLLGGM....",  # 32
+    "...MWWWWWWWWWWLLLLLLLLLPGLPLLLLLLLGGM...",  # 33
+    "...MWWWWWWWWWWLLLLLLLLLLPPPLLLLLLLGGM...",  # 34
+    "...MWWWWWWWWWWLLLLLLLLLLLLLLLLLLLLGGM...",  # 35
+    "..MWWWWWWWWWWWLLLLLLLLLLLLLLLLLLLLLGGM..",  # 36
+    "..MWWWWWWWWWWWLLLLLLLLLLLLLLLLLLLLLGGM..",  # 37
+    "..MWWWWWWWWWWWLLLLLLLLLLLLLLLLLLLLLGGM..",  # 38
+    "..MWWWWWWWWWWWLLLLLLLLLLLLLLLLLLLLLGGM..",  # 39
 ]
 
 
 def build_baymax_pixel_svg(theme_name: str, origin_x: int, origin_y: int, px: int) -> str:
-    """Render the 32x32 pixel-art Straw Hat Baymax as merged crisp SVG rects."""
+    """Render the 40x40 pixel-art Straw Hat Baymax as merged crisp SVG rects."""
     t = THEMES[theme_name]
     palette = {
         "O": "#5c3d10",
@@ -124,15 +135,15 @@ def build_baymax_pixel_svg(theme_name: str, origin_x: int, origin_y: int, px: in
     eye_rects: list[str] = []
 
     for row_idx, row in enumerate(BAYMAX_PIXELS):
-        assert len(row) == 32, f"Row {row_idx} length is {len(row)}, expected 32"
+        assert len(row) == 40, f"Row {row_idx} length is {len(row)}, expected 40"
         col = 0
-        while col < 32:
+        while col < 40:
             ch = row[col]
             if ch == ".":
                 col += 1
                 continue
             end = col + 1
-            while end < 32 and row[end] == ch:
+            while end < 40 and row[end] == ch:
                 end += 1
             x = origin_x + col * px
             y = origin_y + row_idx * px
@@ -144,14 +155,14 @@ def build_baymax_pixel_svg(theme_name: str, origin_x: int, origin_y: int, px: in
                 body_rects.append(rect)
             col = end
 
-    # Eye blink transform origin centered on rows 16-17
-    eye_center_x = origin_x + 16 * px
-    eye_center_y = origin_y + 17 * px
+    # Eye blink transform origin centered on row 19 (middle of rows 18..20)
+    eye_center_x = origin_x + 20 * px
+    eye_center_y = origin_y + 19 * px + px / 2
 
     return (
         '    <g shape-rendering="crispEdges">\n'
         + "\n".join(body_rects)
-        + f'\n      <g class="eyes" style="transform-origin:{eye_center_x}px {eye_center_y}px">\n'
+        + f'\n      <g class="eyes" style="transform-origin:{eye_center_x}px {eye_center_y:.1f}px">\n'
         + "\n".join(eye_rects)
         + "\n      </g>\n"
         + "    </g>"
@@ -247,8 +258,8 @@ def render_terminal_svg(theme_name: str, stats: dict[str, int]) -> str:
         for idx, color in enumerate(swatches)
     )
 
-    # 32x32 pixels * 4px = 128x128 centered at (127, 144) -> origin (63, 80)
-    baymax_pixels = build_baymax_pixel_svg(theme_name, origin_x=63, origin_y=80, px=4)
+    # 40x40 pixels * 3px = 120x120 centered at (127, 144) -> origin (67, 84)
+    baymax_pixels = build_baymax_pixel_svg(theme_name, origin_x=67, origin_y=84, px=3)
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 318" width="840" height="318" role="img" aria-label="baymaxdev system telemetry">
   <defs>
@@ -347,6 +358,46 @@ def render_terminal_svg(theme_name: str, stats: dict[str, int]) -> str:
 
   <!-- Palette Bar -->
 {swatch_rects}
+</svg>
+'''
+
+
+def render_stack_strip(theme_name: str) -> str:
+    """Render a unified, theme-matched tech stack pill strip with colored borders."""
+    t = THEMES[theme_name]
+    items = [
+        ("C++", "#00599C"),
+        ("Python", "#3776AB"),
+        ("JavaScript", "#C2A227"),
+        ("HTML5", "#E34F26"),
+        ("Git", "#F05032"),
+        ("Ubuntu", "#E95420"),
+        ("VS Code", "#007ACC"),
+    ]
+
+    gap = 12
+    widths = [max(72, len(label) * 8 + 42) for label, _ in items]
+    total_w = sum(widths) + gap * (len(items) - 1)
+    start_x = (840 - total_w) / 2
+
+    pills = []
+    cur_x = start_x
+    for (label, color), w in zip(items, widths):
+        pills.append(
+            f'  <g>\n'
+            f'    <rect x="{cur_x:.1f}" y="5" width="{w}" height="32" rx="16" fill="{t["pill_bg"]}" stroke="{color}" stroke-width="1.35" stroke-opacity="0.85"/>\n'
+            f'    <circle cx="{cur_x + 17:.1f}" cy="21" r="4" fill="{color}"/>\n'
+            f'    <text x="{cur_x + 29:.1f}" y="25" class="mono lbl">{label}</text>\n'
+            f'  </g>'
+        )
+        cur_x += w + gap
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 42" width="840" height="42" role="img" aria-label="Tech stack: C++, Python, JavaScript, HTML5, Git, Ubuntu, VS Code">
+  <style>
+    .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }}
+    .lbl {{ font-size: 12px; font-weight: 600; fill: {t["text"]}; letter-spacing: 0.3px; }}
+  </style>
+{chr(10).join(pills)}
 </svg>
 '''
 
@@ -471,6 +522,9 @@ def main() -> None:
     for theme_name in ("dark", "light"):
         (ASSETS_DIR / f"terminal-{theme_name}.svg").write_text(
             render_terminal_svg(theme_name, stats), encoding="utf-8"
+        )
+        (ASSETS_DIR / f"stack-{theme_name}.svg").write_text(
+            render_stack_strip(theme_name), encoding="utf-8"
         )
         (ASSETS_DIR / f"card-static-{theme_name}.svg").write_text(
             render_project_card(

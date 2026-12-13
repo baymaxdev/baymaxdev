@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 42" width="840" height="42" role="img" aria-label="Tech stack: C++, Python, JavaScript, HTML5, Git, Ubuntu, VS Code">
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+    .lbl { font-size: 12px; font-weight: 600; fill: #1f2328; letter-spacing: 0.3px; }
+  </style>
+  <g>
+    <rect x="71.0" y="5" width="72" height="32" rx="16" fill="#f6f8fa" stroke="#00599C" stroke-width="1.35" stroke-opacity="0.85"/>
+    <circle cx="88.0" cy="21" r="4" fill="#00599C"/>
+    <text x="100.0" y="25" class="mono lbl">C++</text>
+  </g>
+  <g>
+    <rect x="155.0" y="5" width="90" height="32" rx="16" fill="#f6f8fa" stroke="#3776AB" stroke-width="1.35" stroke-opacity="0.85"/>
+    <circle cx="172.0" cy="21" r="4" fill="#3776AB"/>
+    <text x="184.0" y="25" class="mono lbl">Python</text>
+  </g>
+  <g>
+    <rect x="257.0" y="5" width="122" height="32" rx="16" fill="#f6f8fa" stroke="#C2A227" stroke-width="1.35" stroke-opacity="0.85"/>
+    <circle cx="274.0" cy="21" r="4" fill="#C2A227"/>
+    <text x="286.0" y="25" class="mono lbl">JavaScript</text>
+  </g>
+  <g>
+    <rect x="391.0" y="5" width="82" height="32" rx="16" fill="#f6f8fa" stroke="#E34F26" stroke-width="1.35" stroke-opacity="0.85"/>
+    <circle cx="408.0" cy="21" r="4" fill="#E34F26"/>
+    <text x="420.0" y="25" class="mono lbl">HTML5</text>
+  </g>
+  <g>
+    <rect x="485.0" y="5" width="72" height="32" rx="16" fill="#f6f8fa" stroke="#F05032" stroke-width="1.35" stroke-opacity="0.85"/>
+    <circle cx="502.0" cy="21" r="4" fill="#F05032"/>
+    <text x="514.0" y="25" class="mono lbl">Git</text>
+  </g>
+  <g>
+    <rect x="569.0" y="5" width="90" height="32" rx="16" fill="#f6f8fa" stroke="#E95420" stroke-width="1.35" stroke-opacity="0.85"/>
+    <circle cx="586.0" cy="21" r="4" fill="#E95420"/>
+    <text x="598.0" y="25" class="mono lbl">Ubuntu</text>
+  </g>
+  <g>
+    <rect x="671.0" y="5" width="98" height="32" rx="16" fill="#f6f8fa" stroke="#007ACC" stroke-width="1.35" stroke-opacity="0.85"/>
+    <circle cx="688.0" cy="21" r="4" fill="#007ACC"/>
+    <text x="700.0" y="25" class="mono lbl">VS Code</text>
+  </g>
+</svg>
