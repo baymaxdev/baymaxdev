@@ -1,0 +1,51 @@
+<div align="center">
+
+<a href="#"><img src="./assets/header2.svg" alt="baymaxdev" width="340"></a>
+
+<h1><samp>Ammar&nbsp;Malik&nbsp;Awan</samp></h1>
+
+<p><samp>
+BSCS Freshman @ FAST NUCES &nbsp;·&nbsp; Islamabad, PK &nbsp;<code>UTC+5</code><br>
+<b>v0.1.0</b> &nbsp;-&nbsp; in active development
+</samp></p>
+
+<p>
+<a href="#"><img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"></a>
+<a href="#"><img src="https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" alt="C++"></a>
+<a href="#"><img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git"></a>
+<a href="#"><img src="https://img.shields.io/badge/Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Ubuntu"></a>
+<a href="#"><img src="https://img.shields.io/badge/VS_Code-007ACC?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZwogIGZpbGw9IiNmZmZmZmYiCiAgdmlld0JveD0iMCAwIDI0IDI0IgogIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIKICB4bWw6c3BhY2U9InByZXNlcnZlIgogIHN0cm9rZT0iI2ZmZmZmZiIKPgogIDxnIGlkPSJTVkdSZXBvX2JnQ2FycmllciIgc3Ryb2tlLXdpZHRoPSIwIj48L2c+CiAgPGcKICAgIGlkPSJTVkdSZXBvX3RyYWNlckNhcnJpZXIiCiAgICBzdHJva2UtbGluZWNhcD0icm91bmQiCiAgICBzdHJva2UtbGluZWpvaW49InJvdW5kIgogID48L2c+CiAgPGcgaWQ9IlNWR1JlcG9faWNvbkNhcnJpZXIiPgogICAgPHBhdGgKICAgICAgZmlsbC1ydWxlPSJldmVub2RkIgogICAgICBjbGlwLXJ1bGU9ImV2ZW5vZGQiCiAgICAgIGQ9Im0yMS4yOTIgNC4xMDMtNC4xMTgtMS45OGExLjIzMiAxLjIzMiAwIDAgMC0uNDg5LS4xMjFMMTYuNjQzIDJoLS4wMzZhMS4yNDggMS4yNDggMCAwIDAtLjg2Mi4zNjRMNy44NjkgOS41NSA0LjQzNyA2Ljk0N2EuODMuODMgMCAwIDAtMS4wNjQuMDQ3TDIuMjcyIDcuOTk1QS44My44MyAwIDAgMCAyIDguNjA3di4wMDRjMCAuMjI1LjA5LjQ1MS4yNzIuNjE2bDIuOTc2IDIuNzE1LTIuOTc2IDIuNzE1YS44MzQuODM0IDAgMCAwIC4wMDEgMS4yMzJsMS4xMDEgMS4wMDFhLjgyOC44MjggMCAwIDAgMS4wNjUuMDQ3bDMuNDMyLTIuNjAzIDcuODc2IDcuMTg2YTEuMjQgMS4yNCAwIDAgMCAuNzY0LjM1OGwuMDEyLjAwMWMuMDE4LjAwMi4wMzcuMDAyLjA1NS4wMDMuMDI1LjAwMS4wNS4wMDIuMDc1LjAwMWwuMDI3LS4wMDFjLjE2OS0uMDA2LjMzNy0uMDQ1LjQ5Ni0uMTIybDQuMTE4LTEuOThjLjQzMS0uMjA3LjcwNi0uNjQ1LjcwNi0xLjEyNVY1LjIyOWMwLS40ODEtLjI3NS0uOTE4LS43MDgtMS4xMjZ6bS00LjI5OCAxMi4zNjktNS45NzItNC41MzEgNS45NzItNC41MzF2OS4wNjJ6IgogICAgPjwvcGF0aD4KICA8L2c+Cjwvc3ZnPgo=&logoColor=white" alt="VS Code"></a>
+</p>
+
+</div>
+
+---
+
+<br>
+
+- `status` &nbsp;- First-year Computer Science student, learning to build software properly rather than quickly.
+- `focus` &nbsp;- Python and C++. Syntax first, then data structures and algorithms.
+- `here` &nbsp;- A public workspace, not a portfolio. Everything is in progress on purpose.
+- `next` &nbsp;- Shipping something small, real, and deployed that isn't a tutorial.
+- `open` &nbsp;- To collaboration, and to being told what I'm doing wrong.
+
+<br>
+
+---
+
+<div align="center">
+
+<br>
+
+<a href="https://www.linkedin.com/in/baymaxdev/">
+<img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHg9IjBweCIgeT0iMHB4IiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCwwLDI1NiwyNTYiPgo8ZyBmaWxsPSIjZmZmZmZmIiBmaWxsLXJ1bGU9Im5vbnplcm8iIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBzdHJva2UtZGFzaGFycmF5PSIiIHN0cm9rZS1kYXNob2Zmc2V0PSIwIiBmb250LWZhbWlseT0ibm9uZSIgZm9udC13ZWlnaHQ9Im5vbmUiIGZvbnQtc2l6ZT0ibm9uZSIgdGV4dC1hbmNob3I9Im5vbmUiIHN0eWxlPSJtaXgtYmxlbmQtbW9kZTogbm9ybWFsIj48ZyB0cmFuc2Zvcm09InNjYWxlKDUuMTIsNS4xMikiPjxwYXRoIGQ9Ik00MSw0aC0zMmMtMi43NiwwIC01LDIuMjQgLTUsNXYzMmMwLDIuNzYgMi4yNCw1IDUsNWgzMmMyLjc2LDAgNSwtMi4yNCA1LC01di0zMmMwLC0yLjc2IC0yLjI0LC01IC01LC01ek0xNywyMHYxOWgtNnYtMTl6TTExLDE0LjQ3YzAsLTEuNCAxLjIsLTIuNDcgMywtMi40N2MxLjgsMCAyLjkzLDEuMDcgMywyLjQ3YzAsMS40IC0xLjEyLDIuNTMgLTMsMi41M2MtMS44LDAgLTMsLTEuMTMgLTMsLTIuNTN6TTM5LDM5aC02YzAsMCAwLC05LjI2IDAsLTEwYzAsLTIgLTEsLTQgLTMuNSwtNC4wNGgtMC4wOGMtMi40MiwwIC0zLjQyLDIuMDYgLTMuNDIsNC4wNGMwLDAuOTEgMCwxMCAwLDEwaC02di0xOWg2djIuNTZjMCwwIDEuOTMsLTIuNTYgNS44MSwtMi41NmMzLjk3LDAgNy4xOSwyLjczIDcuMTksOC4yNnoiPjwvcGF0aD48L2c+PC9nPgo8L3N2Zz4=&logoColor=white" alt="LinkedIn"></a>
+<a href="https://github.com/baymaxdev?tab=repositories">
+<img src="https://img.shields.io/badge/Repositories-181717?style=for-the-badge&logo=github&logoColor=white" alt="Repositories"></a>
+<a href="https://leetcode.com/u/baymax-dev/">
+<img src="https://img.shields.io/badge/Leetcode-FFA116?style=for-the-badge&logo=leetcode&logoColor=white" alt="Leetcode"></a>
+
+<br><br>
+
+<samp><sub>Fork anything. Just tell me what you built with it.</sub></samp>
+
+</div>
