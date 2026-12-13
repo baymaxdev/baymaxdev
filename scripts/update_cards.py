@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate light and dark Baymax terminal telemetry, Bento cards, and dividers."""
+"""Generate light and dark Baymax terminal telemetry, Bento cards, and section bars."""
 
 from __future__ import annotations
 
@@ -29,13 +29,7 @@ THEMES = {
         "blue_bg": "#111f33",
         "blue_border": "#1f4068",
         "blue_text": "#58a6ff",
-        # Tactile matte porcelain Baymax shading (dark mode)
-        "bm_hi": "#ffffff",
-        "bm_mid": "#e6edf3",
-        "bm_lo": "#b1bac4",
-        "bm_stroke": "#8b949e",
-        "bm_eye": "#0d1117",
-        "bm_port": "#c9d1d9",
+        "outline": "#7d8590",
     },
     "light": {
         "bg": "#ffffff",
@@ -53,15 +47,115 @@ THEMES = {
         "blue_bg": "#ddf4ff",
         "blue_border": "#80ccff",
         "blue_text": "#0969da",
-        # Tactile matte porcelain Baymax shading (light mode)
-        "bm_hi": "#ffffff",
-        "bm_mid": "#f3f6f9",
-        "bm_lo": "#cfd7df",
-        "bm_stroke": "#afb8c1",
-        "bm_eye": "#1f2328",
-        "bm_port": "#b8c2cc",
+        "outline": "#8c959f",
     },
 }
+
+# 32x32 pixel-art Baymax wearing Monkey D. Luffy's iconic Straw Hat (hat only)
+# Legend:
+#   . = transparent
+#   O = hat dark outline (#5c3d10)
+#   S = straw main gold (#e8b948)
+#   H = straw bright highlight (#f7dc7e)
+#   D = straw weave shadow (#c79128)
+#   R = iconic red ribbon (#d62828)
+#   r = red ribbon shadow (#9e1b1b)
+#   W = Baymax bright white (#ffffff)
+#   L = Baymax soft porcelain (#eaf0f6)
+#   G = Baymax cool shadow (#c3cedb)
+#   M = Baymax contour outline (theme outline)
+#   B = Baymax eyes & line (#14181f)  [animated blink group]
+#   P = Baymax chest port (#97a5b5)
+BAYMAX_PIXELS = [
+    "................................",  # 00
+    "................................",  # 01
+    "............OOOOOOOO............",  # 02
+    "..........OOHHHSSSSSOO..........",  # 03
+    ".........OHHSSSHSSSDSSO.........",  # 04
+    "........OHSSSDSSSHSSSDSO........",  # 05
+    "........OSSHSSSDSSSSDSDO........",  # 06
+    "........OrrrrrrrrrrrrrrO........",  # 07
+    "........ORRRRRRRRRRRRRRO........",  # 08
+    "....OOOOOrrrrrrrrrrrrrrOOOOO....",  # 09
+    "..OOHHHSSSSSSSDSSSDSSSSSSSDDOO..",  # 10
+    ".OODDDDDDDDDDDDDDDDDDDDDDDDDDOO.",  # 11
+    "..OOOOOOMMMMMMMMMMMMMMMMOOOOOO..",  # 12
+    ".......MWWWWWWWLLLLLLLLGM.......",  # 13
+    "......MWWWWWWWLLLLLLLLLLGM......",  # 14
+    "......MWWWWBBLLLLLLBBLLLGM......",  # 15
+    "......MWWWWBBBBBBBBBBLLLGM......",  # 16
+    "......MWWWWBBLLLLLLBBLLLGM......",  # 17
+    "......MWWWWLLLLLLLLLLLLGGM......",  # 18
+    ".......MWWWLLLLLLLLLLLGGM.......",  # 19
+    "........MLLLLLLLLLLLLGGM........",  # 20
+    ".........MMGGGGGGGGGGMM.........",  # 21
+    ".......MMWWLLLLLLLLLLGGMM.......",  # 22
+    ".....MMWWWWLLLLLLLLLLLLGGMM.....",  # 23
+    "....MWWWWWWLLLLLLLLLLLLLLGGM....",  # 24
+    "...MWWWWWWWLLLLLLLLLLLLLLLGGM...",  # 25
+    "...MWWWWWWWLLLLLLLLPPPLLLLGGM...",  # 26
+    "..MWWWWWWWWLLLLLLLPGLPLLLLLGGM..",  # 27
+    "..MWWWWWWWWLLLLLLLLPPPLLLLLGGM..",  # 28
+    "..MWWWWWWWWLLLLLLLLLLLLLLLLGGM..",  # 29
+    "..MWWWWWWWWLLLLLLLLLLLLLLLLGGM..",  # 30
+    "..MWWWWWWWWLLLLLLLLLLLLLLLLGGM..",  # 31
+]
+
+
+def build_baymax_pixel_svg(theme_name: str, origin_x: int, origin_y: int, px: int) -> str:
+    """Render the 32x32 pixel-art Straw Hat Baymax as merged crisp SVG rects."""
+    t = THEMES[theme_name]
+    palette = {
+        "O": "#5c3d10",
+        "S": "#e8b948",
+        "H": "#f7dc7e",
+        "D": "#c79128",
+        "R": "#d62828",
+        "r": "#9e1b1b",
+        "W": "#ffffff",
+        "L": "#eaf0f6",
+        "G": "#c3cedb",
+        "M": t["outline"],
+        "B": "#14181f",
+        "P": "#97a5b5",
+    }
+
+    body_rects: list[str] = []
+    eye_rects: list[str] = []
+
+    for row_idx, row in enumerate(BAYMAX_PIXELS):
+        assert len(row) == 32, f"Row {row_idx} length is {len(row)}, expected 32"
+        col = 0
+        while col < 32:
+            ch = row[col]
+            if ch == ".":
+                col += 1
+                continue
+            end = col + 1
+            while end < 32 and row[end] == ch:
+                end += 1
+            x = origin_x + col * px
+            y = origin_y + row_idx * px
+            w = (end - col) * px
+            rect = f'      <rect x="{x}" y="{y}" width="{w}" height="{px}" fill="{palette[ch]}"/>'
+            if ch == "B":
+                eye_rects.append(rect)
+            else:
+                body_rects.append(rect)
+            col = end
+
+    # Eye blink transform origin centered on rows 16-17
+    eye_center_x = origin_x + 16 * px
+    eye_center_y = origin_y + 17 * px
+
+    return (
+        '    <g shape-rendering="crispEdges">\n'
+        + "\n".join(body_rects)
+        + f'\n      <g class="eyes" style="transform-origin:{eye_center_x}px {eye_center_y}px">\n'
+        + "\n".join(eye_rects)
+        + "\n      </g>\n"
+        + "    </g>"
+    )
 
 
 def fetch_live_stats() -> dict[str, int]:
@@ -141,46 +235,34 @@ def render_terminal_svg(theme_name: str, stats: dict[str, int]) -> str:
         delay = f"{0.10 + i * 0.07:.2f}s"
         row_lines.append(
             f'    <g class="fade" style="animation-delay:{delay}">'
-            f'<text x="276" y="{y}" class="mono key">{label:<9}</text>'
-            f'<text x="354" y="{y}" class="mono sep">:</text>'
-            f'<text x="370" y="{y}" class="mono val" fill="{val_color}">{value}</text>'
+            f'<text x="278" y="{y}" class="mono key">{label:<9}</text>'
+            f'<text x="356" y="{y}" class="mono sep">:</text>'
+            f'<text x="372" y="{y}" class="mono val" fill="{val_color}">{value}</text>'
             f"</g>"
         )
 
     swatches = ["#00bf63", "#3776AB", "#00599C", "#C2A227", "#E34F26", "#8b949e"]
     swatch_rects = "\n".join(
-        f'    <rect x="{276 + idx * 28}" y="282" width="22" height="9" rx="3" fill="{color}"/>'
+        f'    <rect x="{278 + idx * 28}" y="282" width="22" height="9" rx="3" fill="{color}"/>'
         for idx, color in enumerate(swatches)
     )
 
+    # 32x32 pixels * 4px = 128x128 centered at (127, 144) -> origin (63, 80)
+    baymax_pixels = build_baymax_pixel_svg(theme_name, origin_x=63, origin_y=80, px=4)
+
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 318" width="840" height="318" role="img" aria-label="baymaxdev system telemetry">
   <defs>
-    <!-- Subtle micro dot-matrix pattern -->
     <pattern id="dotGrid" width="16" height="16" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="0.9" fill="{t["grid_dot"]}" opacity="0.55"/>
     </pattern>
 
-    <!-- Soft ambient emerald glow behind Baymax -->
     <radialGradient id="hudGlow" cx="50%" cy="46%" r="52%">
       <stop offset="0%" stop-color="{t["accent"]}" stop-opacity="{t["glow_opacity"]}"/>
       <stop offset="100%" stop-color="{t["accent"]}" stop-opacity="0"/>
     </radialGradient>
 
-    <!-- Tactile 3D matte porcelain shading for Baymax head & shoulders -->
-    <radialGradient id="baymaxHead" cx="38%" cy="30%" r="68%">
-      <stop offset="0%" stop-color="{t["bm_hi"]}"/>
-      <stop offset="58%" stop-color="{t["bm_mid"]}"/>
-      <stop offset="100%" stop-color="{t["bm_lo"]}"/>
-    </radialGradient>
-    <radialGradient id="baymaxBody" cx="50%" cy="22%" r="75%">
-      <stop offset="0%" stop-color="{t["bm_hi"]}"/>
-      <stop offset="65%" stop-color="{t["bm_mid"]}"/>
-      <stop offset="100%" stop-color="{t["bm_lo"]}"/>
-    </radialGradient>
-
-    <!-- Circular avatar clip for Baymax bust -->
     <clipPath id="avatarClip">
-      <circle cx="126" cy="144" r="64"/>
+      <circle cx="127" cy="144" r="64"/>
     </clipPath>
   </defs>
 
@@ -207,7 +289,7 @@ def render_terminal_svg(theme_name: str, stats: dict[str, int]) -> str:
     }}
     @keyframes eyeBlink {{
       0%, 91%, 100% {{ transform: scaleY(1); }}
-      95.5% {{ transform: scaleY(0.12); }}
+      95.5% {{ transform: scaleY(0.15); }}
     }}
     @keyframes hudSpin {{
       from {{ transform: rotate(0deg); }}
@@ -216,8 +298,8 @@ def render_terminal_svg(theme_name: str, stats: dict[str, int]) -> str:
     .fade {{ opacity: 0; animation: fadeIn 0.45s ease forwards; }}
     .cursor {{ animation: blink 1.1s steps(1) infinite; }}
     .pulse {{ animation: pulse 2.2s ease-in-out infinite; }}
-    .eyes {{ transform-origin: 126px 132px; animation: eyeBlink 5.6s ease-in-out infinite; }}
-    .hudRing {{ transform-origin: 126px 144px; animation: hudSpin 36s linear infinite; }}
+    .eyes {{ animation: eyeBlink 5.6s ease-in-out infinite; }}
+    .hudRing {{ transform-origin: 127px 144px; animation: hudSpin 36s linear infinite; }}
   </style>
 
   <!-- Outer Terminal Window -->
@@ -238,48 +320,28 @@ def render_terminal_svg(theme_name: str, stats: dict[str, int]) -> str:
 
   <!-- Left Baymax HUD Panel -->
   <rect x="24" y="56" width="206" height="240" rx="10" fill="{t["panel"]}" stroke="{t["border"]}" stroke-width="1"/>
-  <!-- Subtle HUD corner ticks -->
   <path d="M32 70 V64 H38 M216 64 H222 V70 M32 282 V288 H38 M216 288 H222 V282" fill="none" stroke="{t["accent"]}" stroke-width="1.2" opacity="0.55" stroke-linecap="round"/>
 
   <!-- Ambient Glow + Rotating Dashed HUD Ring -->
-  <circle cx="126" cy="144" r="76" fill="url(#hudGlow)"/>
-  <circle cx="126" cy="144" r="69" fill="none" stroke="{t["accent"]}" stroke-width="1.2" stroke-dasharray="10 8 3 8" opacity="0.45" class="hudRing"/>
-  <circle cx="126" cy="144" r="64" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1.2"/>
+  <circle cx="127" cy="144" r="76" fill="url(#hudGlow)"/>
+  <circle cx="127" cy="144" r="69" fill="none" stroke="{t["accent"]}" stroke-width="1.2" stroke-dasharray="10 8 3 8" opacity="0.45" class="hudRing"/>
+  <circle cx="127" cy="144" r="64" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1.2"/>
 
-  <!-- Sculpted Baymax Bust inside Circular HUD -->
+  <!-- Pixel-Art Straw Hat Baymax -->
   <g clip-path="url(#avatarClip)">
-    <!-- Rounded Torso / Shoulders -->
-    <path d="M62 214 C64 176, 88 158, 126 158 C164 158, 188 176, 190 214 Z" fill="url(#baymaxBody)" stroke="{t["bm_stroke"]}" stroke-width="1" stroke-opacity="0.55"/>
-    <!-- Subtle Chest Access Port -->
-    <circle cx="151" cy="184" r="6.5" fill="none" stroke="{t["bm_port"]}" stroke-width="1.4"/>
-    <circle cx="151" cy="184" r="2.2" fill="{t["bm_port"]}"/>
-    <!-- Soft Neck Shadow -->
-    <ellipse cx="126" cy="161" rx="28" ry="6" fill="{t["bm_lo"]}" opacity="0.55"/>
-    <!-- Organic Baymax Head Silhouette (slightly wider lower cheeks) -->
-    <path d="M126 98 C153 98, 171 112, 171 132 C171 151, 152 162, 126 162 C100 162, 81 151, 81 132 C81 112, 99 98, 126 98 Z" fill="url(#baymaxHead)" stroke="{t["bm_stroke"]}" stroke-width="1" stroke-opacity="0.5"/>
-    <!-- Subtle Specular Highlight on Forehead -->
-    <ellipse cx="111" cy="112" rx="16" ry="6" transform="rotate(-14 111 112)" fill="#ffffff" opacity="0.45"/>
-    <!-- Iconic Baymax Eyes + Connecting Line -->
-    <g class="eyes">
-      <circle cx="105" cy="132" r="5.6" fill="{t["bm_eye"]}"/>
-      <circle cx="147" cy="132" r="5.6" fill="{t["bm_eye"]}"/>
-      <line x1="110.5" y1="132" x2="141.5" y2="132" stroke="{t["bm_eye"]}" stroke-width="2.1" stroke-linecap="round"/>
-      <!-- Tiny eye glint -->
-      <circle cx="103.5" cy="130.5" r="1.1" fill="#ffffff" opacity="0.55"/>
-      <circle cx="145.5" cy="130.5" r="1.1" fill="#ffffff" opacity="0.55"/>
-    </g>
+{baymax_pixels}
   </g>
 
-  <text x="126" y="236" text-anchor="middle" class="mono tag">BAYMAX // v0.3.0</text>
-  <rect x="74" y="250" width="104" height="24" rx="12" fill="{t["badge_bg"]}" stroke="{t["badge_border"]}" stroke-width="1"/>
-  <text x="126" y="266" text-anchor="middle" class="mono online">STREAK: {stats["streak"]}D</text>
+  <text x="127" y="236" text-anchor="middle" class="mono tag">BAYMAX // v0.3.0</text>
+  <rect x="75" y="250" width="104" height="24" rx="12" fill="{t["badge_bg"]}" stroke="{t["badge_border"]}" stroke-width="1"/>
+  <text x="127" y="266" text-anchor="middle" class="mono online">STREAK: {stats["streak"]}D</text>
 
   <!-- Right Terminal Telemetry -->
-  <text x="276" y="74" class="mono prompt">
+  <text x="278" y="74" class="mono prompt">
     <tspan fill="{t["key"]}">$</tspan> ./status --live
   </text>
-  <rect x="414" y="62" width="8" height="14" rx="1.5" fill="{t["accent"]}" class="cursor"/>
-  <line x1="276" y1="84" x2="810" y2="84" stroke="{t["border"]}" stroke-width="1" stroke-dasharray="3 3"/>
+  <rect x="416" y="62" width="8" height="14" rx="1.5" fill="{t["accent"]}" class="cursor"/>
+  <line x1="278" y1="84" x2="812" y2="84" stroke="{t["border"]}" stroke-width="1" stroke-dasharray="3 3"/>
 
 {chr(10).join(row_lines)}
 
@@ -339,7 +401,6 @@ def render_project_card(
   </style>
   <rect x="1" y="1" width="408" height="150" rx="12" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1.5"/>
   <rect x="2" y="2" width="406" height="148" rx="11" fill="url(#cardGrid-{card_id})"/>
-  <!-- Top hairline accent -->
   <rect x="20" y="1.5" width="180" height="2.5" rx="1.25" fill="url(#topBar-{card_id})"/>
 
   <text x="24" y="40" class="mono h1">{title}</text>
@@ -352,6 +413,34 @@ def render_project_card(
   <line x1="24" y1="104" x2="386" y2="104" stroke="{t["border"]}" stroke-width="1"/>
 {chr(10).join(stack_svg)}
   <text x="386" y="125" text-anchor="end" class="mono arrow">↗</text>
+</svg>
+'''
+
+
+def render_section_bar(theme_name: str, label: str, tag: str) -> str:
+    t = THEMES[theme_name]
+    tag_w = max(78, len(tag) * 7 + 22)
+    tag_x = 840 - tag_w
+    line_start = 26 + len(label) * 8 + 16
+    line_end = tag_x - 14
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 32" width="840" height="32" role="img" aria-label="{label}">
+  <defs>
+    <linearGradient id="secLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{t["accent"]}" stop-opacity="0.7"/>
+      <stop offset="35%" stop-color="{t["border"]}" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="{t["border"]}" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }}
+    .lbl {{ font-size: 12.5px; font-weight: 700; fill: {t["text"]}; letter-spacing: 1.4px; }}
+    .tag {{ font-size: 10.5px; font-weight: 700; fill: {t["muted"]}; letter-spacing: 0.9px; }}
+  </style>
+  <rect x="4" y="12" width="8" height="8" rx="1.5" transform="rotate(45 8 16)" fill="{t["accent"]}"/>
+  <text x="24" y="20.5" class="mono lbl">{label}</text>
+  <line x1="{line_start}" y1="16" x2="{line_end}" y2="16" stroke="url(#secLine)" stroke-width="1.2"/>
+  <rect x="{tag_x}" y="5" width="{tag_w}" height="22" rx="11" fill="{t["panel"]}" stroke="{t["border"]}" stroke-width="1"/>
+  <text x="{tag_x + tag_w / 2:.1f}" y="19.5" text-anchor="middle" class="mono tag">{tag}</text>
 </svg>
 '''
 
@@ -407,6 +496,10 @@ def main() -> None:
                 line2="problem-solving patterns, and fundamentals.",
                 stack=[("Python", "#3776AB")],
             ),
+            encoding="utf-8",
+        )
+        (ASSETS_DIR / f"section-work-{theme_name}.svg").write_text(
+            render_section_bar(theme_name, "SELECTED WORK", "02 PROJECTS"),
             encoding="utf-8",
         )
         (ASSETS_DIR / f"divider-{theme_name}.svg").write_text(

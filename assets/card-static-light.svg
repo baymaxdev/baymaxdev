@@ -20,7 +20,6 @@
   </style>
   <rect x="1" y="1" width="408" height="150" rx="12" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
   <rect x="2" y="2" width="406" height="148" rx="11" fill="url(#cardGrid-static-light)"/>
-  <!-- Top hairline accent -->
   <rect x="20" y="1.5" width="180" height="2.5" rx="1.25" fill="url(#topBar-static-light)"/>
 
   <text x="24" y="40" class="mono h1">Static Websites</text>

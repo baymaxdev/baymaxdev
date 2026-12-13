@@ -1,14 +1,12 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/header-light.svg">
-  <img src="./assets/header-light.svg" alt="baymaxdev" width="320">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/terminal-light.svg">
+  <img src="./assets/terminal-light.svg" alt="baymaxdev system telemetry" width="840">
 </picture>
 
-<p><samp>
-<b>Muhammad Ammar Awan</b> &nbsp;·&nbsp; BSCS Freshman @ FAST NUCES &nbsp;·&nbsp; Islamabad, PK <code>UTC+5</code>
-</samp></p>
+<br><br>
 
 <p>
 <img src="https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" alt="C++">
@@ -23,22 +21,10 @@
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/terminal-light.svg">
-  <img src="./assets/terminal-light.svg" alt="baymaxdev system telemetry" width="840">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/section-work-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/section-work-light.svg">
+  <img src="./assets/section-work-light.svg" alt="Selected Work" width="840">
 </picture>
-
-<br><br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg">
-  <img src="./assets/divider-light.svg" alt="" width="840">
-</picture>
-
-<br>
-
-<p><samp><b>selected work</b></samp></p>
 
 <p>
   <a href="https://baymaxdev.github.io/Static-Wesbites/">
