@@ -12,6 +12,8 @@ from pathlib import Path
 
 USERNAME = os.environ.get("GITHUB_USERNAME", "baymaxdev")
 ASSETS_DIR = Path(__file__).resolve().parent.parent / "assets"
+# Avatar inside the terminal HUD circle: "pfp" (symmetric 64x64 from assets/pfp.svg) or "legacy" (original 40x40)
+AVATAR_SOURCE = os.environ.get("BAYMAX_AVATAR", "pfp").strip().lower()
 
 THEMES = {
     "dark": {
@@ -25,6 +27,7 @@ THEMES = {
         "key": "#00bf63",
         "accent": "#00bf63",
         "glow_opacity": "0.18",
+        "avatar_glow_opacity": "0.18",
         "badge_bg": "#10281c",
         "badge_border": "#1f5137",
         "blue_bg": "#111f33",
@@ -51,6 +54,7 @@ THEMES = {
         "key": "#0a8748",
         "accent": "#00bf63",
         "glow_opacity": "0.14",
+        "avatar_glow_opacity": "0.09",
         "badge_bg": "#dafbe1",
         "badge_border": "#82e596",
         "blue_bg": "#ddf4ff",
@@ -184,6 +188,162 @@ def build_baymax_pixel_svg(theme_name: str, origin_x: int, origin_y: int, px: in
     )
 
 
+# Symmetric 64x64 pixel-art Straw Hat Baymax matching assets/pfp.svg (fallback if pfp.svg is absent in CI)
+PFP_BAYMAX_PALETTE = {
+    "O": "#4a2b07",
+    "H": "#fbe492",
+    "S": "#eab949",
+    "D": "#c48a20",
+    "r": "#f25454",
+    "R": "#d62828",
+    "k": "#8f1515",
+    "M": "#768390",
+    "W": "#ffffff",
+    "L": "#eef3f8",
+    "l": "#dfe7f0",
+    "G": "#d2dce7",
+    "g": "#a7b6c7",
+    "P": "#8c9bad",
+    "B": "#11151c",
+}
+
+PFP_BAYMAX_PIXELS = [
+    "................................................................",  # 00
+    "................................................................",  # 01
+    "................................................................",  # 02
+    "................................................................",  # 03
+    "................................................................",  # 04
+    "................................................................",  # 05
+    "............................OOOOOOOO............................",  # 06
+    ".........................OOOHHHHHHHHOOO.........................",  # 07
+    ".......................OOHHHHHHHHHHHHSSOO.......................",  # 08
+    "......................OHSSSHSSSHSSSHSDDSDO......................",  # 09
+    ".....................OHHHHHHHHHHHHHHHSSSHSO.....................",  # 10
+    "....................OHHHHHHHHHHHHHHHHSSSSSDO....................",  # 11
+    "...................OHSSSHSSSHSSSHSSSSDDDSDDDO...................",  # 12
+    "...................OHHHHHHHHHHHHHHHHSHSSSSDDO...................",  # 13
+    "..................OHHHHHHHHHHHHHHHHSSSSSSDDDDO..................",  # 14
+    "..................OSSHSSSHSSSHSSSHDDDSDDDDDDDO..................",  # 15
+    "..................OrrrrrrrrrRRRRRRRRRRkkkkkkkO..................",  # 16
+    "..................OrrrrrrrrrRRRRRRRRRRkkkkkkkO..................",  # 17
+    "..................OrrrrrrrrrRRRRRRRRRRkkkkkkkO..................",  # 18
+    ".................OOOOOOOOOOOOOOOOOOOOOOOOOOOOOO.................",  # 19
+    "...........OOOOOOHHHSHHHHHDSSSSSDSSSSSDSSSSDDDDOOOOOO...........",  # 20
+    "........OOOHSHHHHHSHHHHHSHSSSSDSSSSSDSSSSSDDDDDDDDDDDOOO........",  # 21
+    "......OOHHSHHHHOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOODDDDDDDOO......",  # 22
+    ".......OOOOOOOO......MMGGGGGGGGGGGGGGGGGGMM......OOOOOOOO.......",  # 23
+    "....................MGGWWWWWWWWWWWWWWWLLLGGM....................",  # 24
+    "...................MWWWWWWWWWWWWWWWWWWLLLLGGM...................",  # 25
+    "...................MWWWWWWWWWWWWWWWWWWLLLLLGM...................",  # 26
+    "..................MWWWWWWWWWWWWWWWWWWWLLLLLGGM..................",  # 27
+    "..................MWWWWWWWWWWWWWWWWWWWLLLLLGGM..................",  # 28
+    ".................MWWWWWWWWWWWWWWWWWWWWLLLLLGGgM.................",  # 29
+    ".................MWWWWBBBWWWWWWWWWWWWLLBBBGGGgM.................",  # 30
+    ".................MWWWBBBBBWWWWWWWWWWLLBBBBBGGgM.................",  # 31
+    ".................MLWWBBBBBBBBBBBBBBBBBBBBBBGggM.................",  # 32
+    ".................MLLWBBBBBWWWWWWWWLLLLBBBBBGggM.................",  # 33
+    "..................MLLWBBBWWWWWWWLLLLLLLBBBGggM..................",  # 34
+    "..................MLLLLLWWWWWLLLLLLLLLLGGGGggM..................",  # 35
+    "...................MLLLLLLLLLLLLLLLLLGGGGGggM...................",  # 36
+    "...................MGLLLLLLLLLLLLLLGGGGGggggM...................",  # 37
+    "....................MGLLLLLLLLLLLGGGGGGggggM....................",  # 38
+    ".....................MMGGGGGGGGGGGGGGggggMM.....................",  # 39
+    ".......................MgGGGGGGGGGGgggggM.......................",  # 40
+    ".....................MMGggggggggggggggggGMM.....................",  # 41
+    "..................MMMWWWGggggggggggggggGWWLMMM..................",  # 42
+    "................MMWWWWWWWGGGggggggggGGGWWWWLLLMM................",  # 43
+    "..............MMWWWWWWWWWWWWGGGGGGGGWWWWWWWLLLLLMM..............",  # 44
+    ".............MWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWLLLLLLM.............",  # 45
+    "............MWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWLLLLLLLM............",  # 46
+    "...........MWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWLLLLLLLLM...........",  # 47
+    "..........MWWWWWWWWWWWWWWWWWWWWWWWWWWWWWPPPPLLLLLLLLGM..........",  # 48
+    ".........MWWWWWWWWWWWWWWWWWWWWWWWWWWWWWPWllLPLLLLLLLLGM.........",  # 49
+    "........MWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWPWlllPLLLLLLLLGGM........",  # 50
+    ".......MWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWPlGGlPLLLLLLLLGGGM.......",  # 51
+    ".......MWWWWWLWWWWWWWWWWWWWWWWWWWWWWWWWPLGGGPLLLLLGLGGGGM.......",  # 52
+    "......MWWWWWWLWWWWWWWWWWWWWWWWWWWWWWWWWWPPPPLLLLLLGLGGGGGM......",  # 53
+    "......MWWWWWWGWWWWWWWWWWWWWWWWWWWWWWWWWWWWLLLLLLLLgLGGGGGM......",  # 54
+    "......MWWWWWWGWWWWWWWWWWWWWWWWWWWWWWWWWWWLLLLLLLLLgLGGGGGM......",  # 55
+    ".....MLWWWWWWGWWWWWWWWWWWWWWWWWWWWWWWWWWWLLLLLLLLLgGGGGGGgM.....",  # 56
+    ".....MLWWWWWGWWWWWWWWWWWWWWWWWWWWWWWWWWWLLLLLLLLLLLgGGGGGgM.....",  # 57
+    ".....MLWWWWWGWWWWWWWWWWWWWWWWWWWWWWWWWWLLLLLLLLLLLGgGGGGGgM.....",  # 58
+    ".....MLLWWWWGWWWWWWWWWWWWWWWWWWWWWWWWWLLLLLLLLLLLLGgGGGGggM.....",  # 59
+    ".....MLLLWWWGWWWWWWWWWWWWWWWWWWWWWWWLLLLLLLLLLLLLGGgGGGGggM.....",  # 60
+    ".....MLLLLWWGWWWWWWWWWWWWWWWWWWWWWWLLLLLLLLLLLLLGGGgGGGgggM.....",  # 61
+    ".....MLLLLLWGWWWWWWWWWWWWWWWWWWWWLLLLLLLLLLLLLLGGGGgGGGgggM.....",  # 62
+    ".....MLLLLLGLWWWWWWWWWWWWWWWWWWLLLLLLLLLLLLLLLGGGGGGgGggggM.....",  # 63
+]
+
+
+def build_pfp_baymax_svg(origin_x: int, origin_y: int, px: int = 2) -> str:
+    """Render the symmetric 64x64 Straw Hat Baymax from assets/pfp.svg (transparent bg, crisp integer rects)."""
+    body_rects: list[str] = []
+    eye_rects: list[str] = []
+    eye_color = "#11151c"
+
+    pfp_path = ASSETS_DIR / "pfp.svg"
+    parsed = False
+    if pfp_path.is_file():
+        svg_text = pfp_path.read_text(encoding="utf-8")
+        group_match = re.search(
+            r'<g\s+shape-rendering="crispEdges">(.*?)</g>', svg_text, re.DOTALL
+        )
+        if group_match:
+            raw_rects = re.findall(
+                r'<rect\s+x="(\d+)"\s+y="(\d+)"\s+width="(\d+)"\s+height="(\d+)"\s+fill="([^"]+)"/>',
+                group_match.group(1),
+            )
+            if raw_rects:
+                parsed = True
+                for rx, ry, rw, rh, fill in raw_rects:
+                    # pfp.svg is 512x512 (64x64 grid at 8px/cell); map to exact px/cell integer rects
+                    x = origin_x + (int(rx) * px) // 8
+                    y = origin_y + (int(ry) * px) // 8
+                    w = (int(rw) * px) // 8
+                    h = (int(rh) * px) // 8
+                    rect = f'      <rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}"/>'
+                    if fill.lower() == eye_color:
+                        eye_rects.append(rect)
+                    else:
+                        body_rects.append(rect)
+
+    if not parsed:
+        for row_idx, row in enumerate(PFP_BAYMAX_PIXELS):
+            assert len(row) == 64, f"PFP row {row_idx} length is {len(row)}, expected 64"
+            col = 0
+            while col < 64:
+                ch = row[col]
+                if ch == ".":
+                    col += 1
+                    continue
+                end = col + 1
+                while end < 64 and row[end] == ch:
+                    end += 1
+                x = origin_x + col * px
+                y = origin_y + row_idx * px
+                w = (end - col) * px
+                fill = PFP_BAYMAX_PALETTE[ch]
+                rect = f'      <rect x="{x}" y="{y}" width="{w}" height="{px}" fill="{fill}"/>'
+                if ch == "B":
+                    eye_rects.append(rect)
+                else:
+                    body_rects.append(rect)
+                col = end
+
+    # Eye blink transform origin centered on row 32 (middle of rows 30..34)
+    eye_center_x = origin_x + 32 * px
+    eye_center_y = origin_y + 32 * px + px / 2
+
+    return (
+        '    <g shape-rendering="crispEdges">\n'
+        + "\n".join(body_rects)
+        + f'\n      <g class="eyes" style="transform-origin:{eye_center_x}px {eye_center_y:.1f}px">\n'
+        + "\n".join(eye_rects)
+        + "\n      </g>\n"
+        + "    </g>"
+    )
+
+
 FALLBACK_START_DATE = "2025-12-14"
 FALLBACK_LEVELS = (
     "0" * 225
@@ -290,8 +450,15 @@ def render_terminal_svg(theme_name: str, stats: dict[str, int]) -> str:
         for idx, color in enumerate(swatches)
     )
 
-    # 40x40 pixels * 3px = 120x120 centered at (127, 144) -> origin (67, 84)
-    baymax_pixels = build_baymax_pixel_svg(theme_name, origin_x=67, origin_y=84, px=3)
+    use_pfp = AVATAR_SOURCE != "legacy"
+    if use_pfp:
+        # 64x64 pixels * 2px = 128x128 (exact diameter of r=64 circle centered at (127, 144)) -> origin (63, 80)
+        baymax_pixels = build_pfp_baymax_svg(origin_x=63, origin_y=80, px=2)
+        avatar_inner_glow = '    <circle cx="127" cy="144" r="64" fill="url(#avatarGlow)"/>\n'
+    else:
+        # Legacy 40x40 pixels * 3px = 120x120 centered at (127, 144) -> origin (67, 84)
+        baymax_pixels = build_baymax_pixel_svg(theme_name, origin_x=67, origin_y=84, px=3)
+        avatar_inner_glow = ""
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 318" width="840" height="318" role="img" aria-label="baymaxdev system telemetry">
   <defs>
@@ -301,6 +468,11 @@ def render_terminal_svg(theme_name: str, stats: dict[str, int]) -> str:
 
     <radialGradient id="hudGlow" cx="50%" cy="46%" r="52%">
       <stop offset="0%" stop-color="{t["accent"]}" stop-opacity="{t["glow_opacity"]}"/>
+      <stop offset="100%" stop-color="{t["accent"]}" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="avatarGlow" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="{t["accent"]}" stop-opacity="{t["avatar_glow_opacity"]}"/>
       <stop offset="100%" stop-color="{t["accent"]}" stop-opacity="0"/>
     </radialGradient>
 
@@ -368,12 +540,13 @@ def render_terminal_svg(theme_name: str, stats: dict[str, int]) -> str:
   <!-- Ambient Glow + Rotating Dashed HUD Ring -->
   <circle cx="127" cy="144" r="76" fill="url(#hudGlow)"/>
   <circle cx="127" cy="144" r="69" fill="none" stroke="{t["accent"]}" stroke-width="1.2" stroke-dasharray="10 8 3 8" opacity="0.45" class="hudRing"/>
-  <circle cx="127" cy="144" r="64" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1.2"/>
+  <circle cx="127" cy="144" r="64" fill="{t["bg"]}"/>
 
   <!-- Pixel-Art Straw Hat Baymax -->
   <g clip-path="url(#avatarClip)">
-{baymax_pixels}
+{avatar_inner_glow}{baymax_pixels}
   </g>
+  <circle cx="127" cy="144" r="64" fill="none" stroke="{t["border"]}" stroke-width="1.2"/>
 
   <text x="127" y="236" text-anchor="middle" class="mono tag">BAYMAX // v0.3.0</text>
   <rect x="75" y="250" width="104" height="24" rx="12" fill="{t["badge_bg"]}" stroke="{t["badge_border"]}" stroke-width="1"/>
