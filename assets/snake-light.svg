@@ -434,6 +434,7 @@
     <rect x="804.0" y="113" width="12" height="12" rx="2.5" class="cell e52_3"/>
     <rect x="804.0" y="128" width="12" height="12" rx="2.5" class="cell e52_4"/>
     <rect x="804.0" y="143" width="12" height="12" rx="2.5" class="cell c0"/>
+    <rect x="804.0" y="158" width="12" height="12" rx="2.5" class="cell c0"/>
   </g>
   <g clip-path="url(#gridClip)">
     <g class="s7"><rect x="2.40" y="2.40" width="7.2" height="7.2" rx="2.6" fill="#a7f3d0"/></g>
