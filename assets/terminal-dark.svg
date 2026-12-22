@@ -528,7 +528,7 @@
 
   <text x="127" y="236" text-anchor="middle" class="mono tag">BAYMAX // v0.3.0</text>
   <rect x="75" y="250" width="104" height="24" rx="12" fill="#10281c" stroke="#1f5137" stroke-width="1"/>
-  <text x="127" y="266" text-anchor="middle" class="mono online">STREAK: 140D</text>
+  <text x="127" y="266" text-anchor="middle" class="mono online">STREAK: 2D</text>
 
   <!-- Right Terminal Telemetry -->
   <text x="278" y="74" class="mono prompt">
@@ -541,8 +541,8 @@
     <g class="fade" style="animation-delay:0.17s"><text x="278" y="126" class="mono key">host     </text><text x="356" y="126" class="mono sep">:</text><text x="372" y="126" class="mono val" fill="#e6edf3">FAST NUCES · Islamabad, PK (UTC+5)</text></g>
     <g class="fade" style="animation-delay:0.24s"><text x="278" y="148" class="mono key">os       </text><text x="356" y="148" class="mono sep">:</text><text x="372" y="148" class="mono val" fill="#e6edf3">Ubuntu Linux · VS Code</text></g>
     <g class="fade" style="animation-delay:0.31s"><text x="278" y="170" class="mono key">focus    </text><text x="356" y="170" class="mono sep">:</text><text x="372" y="170" class="mono val" fill="#e6edf3">C++ · Python · JavaScript · DSA</text></g>
-    <g class="fade" style="animation-delay:0.38s"><text x="278" y="192" class="mono key">streak   </text><text x="356" y="192" class="mono sep">:</text><text x="372" y="192" class="mono val" fill="#00bf63">140 days unbroken</text></g>
-    <g class="fade" style="animation-delay:0.45s"><text x="278" y="214" class="mono key">activity </text><text x="356" y="214" class="mono sep">:</text><text x="372" y="214" class="mono val" fill="#e6edf3">560 contributions (last 12m)</text></g>
+    <g class="fade" style="animation-delay:0.38s"><text x="278" y="192" class="mono key">streak   </text><text x="356" y="192" class="mono sep">:</text><text x="372" y="192" class="mono val" fill="#00bf63">2 days unbroken</text></g>
+    <g class="fade" style="animation-delay:0.45s"><text x="278" y="214" class="mono key">activity </text><text x="356" y="214" class="mono sep">:</text><text x="372" y="214" class="mono val" fill="#e6edf3">576 contributions (last 12m)</text></g>
     <g class="fade" style="animation-delay:0.52s"><text x="278" y="236" class="mono key">repos    </text><text x="356" y="236" class="mono sep">:</text><text x="372" y="236" class="mono val" fill="#e6edf3">7 public repositories</text></g>
     <g class="fade" style="animation-delay:0.59s"><text x="278" y="258" class="mono key">status   </text><text x="356" y="258" class="mono sep">:</text><text x="372" y="258" class="mono val" fill="#8b949e">building daily, shipping in public</text></g>
 
